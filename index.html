@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby Mystery Challenge</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffe4ef,#eef7ff);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{background:#fff;width:92%;max-width:700px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:30px;text-align:center}
+h1{color:#e75480;margin:0}
+.small{color:#666}
+.progress{height:18px;background:#eee;border-radius:20px;overflow:hidden;margin:20px 0}
+.bar{height:100%;width:20%;background:#ff6fa8}
+button{display:block;width:100%;padding:15px;margin:10px 0;border:none;border-radius:12px;font-size:18px;cursor:pointer;background:#f6f6f6}
+button:hover{background:#ffe8f2}
+#msg{margin-top:20px;font-size:20px;font-weight:bold;min-height:60px}
+#scan,#final{display:none}
+.loader{width:100%;height:20px;background:#eee;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:#e75480;transition:width .25s}
+#clue{display:none;margin-top:20px;padding:20px;background:#eefcf3;border-radius:12px;font-size:22px}
+</style>
+</head>
+<body>
+<div class="card">
+<div style="font-size:40px">👣 🔎 ❓</div>
+<h1>THE BABY MYSTERY CHALLENGE</h1>
+<p class="small">Progress: 20%</p>
+<div class="progress"><div class="bar"></div></div>
+
+<p><b>Congratulations Detective!</b><br>You've found the first clue.</p>
+<h2>Who is most likely to know Baby's gender right now?</h2>
+
+<button onclick="pick('mum')">🩷 Mum</button>
+<button onclick="pick('dad')">💙 Dad</button>
+<button onclick="pick('grandma')">👵 Grandma</button>
+<button onclick="pick('cake')">🎂 The Cake</button>
+
+<div id="msg"></div>
+
+<div id="scan">
+<h2>🔍 Scanning Dad...</h2>
+<p id="status">Checking for leaks...</p>
+<div class="loader"><div class="fill" id="fill"></div></div>
+</div>
+
+<div id="clue">
+<h2>🎉 ACCESS GRANTED</h2>
+<p><b>Dad has successfully protected Baby's secret!</b></p>
+<p>🧊 <b>Next Clue</b></p>
+<p>I am cold inside,<br>Yet I keep things fresh.</p>
+<h2>Find me...</h2>
+</div>
+
+</div>
+
+<script>
+function pick(x){
+ let m=document.getElementById("msg");
+ if(x==="cake"){m.innerHTML="🤣 The cake is innocent. Try again.";return;}
+ if(x==="grandma"){m.innerHTML="😂 She wishes she knew! Try again.";return;}
+ if(x==="mum"){m.innerHTML="😊 Good guess... but someone has been keeping a secret.";return;}
+ m.innerHTML="";
+ document.getElementById("scan").style.display="block";
+ let fill=document.getElementById("fill");
+ let status=document.getElementById("status");
+ let steps=[
+ "Checking for leaks...",
+ "Checking honesty...",
+ "Searching for secrets...",
+ "Access Granted..."
+ ];
+ let widths=[25,55,85,100];
+ let i=0;
+ let t=setInterval(()=>{
+   status.innerHTML=steps[i];
+   fill.style.width=widths[i]+"%";
+   i++;
+   if(i===4){
+      clearInterval(t);
+      setTimeout(()=>{
+         document.getElementById("scan").style.display="none";
+         document.getElementById("clue").style.display="block";
+         confetti();
+      },700);
+   }
+ },900);
+}
+
+function confetti(){
+ for(let i=0;i<120;i++){
+   let d=document.createElement("div");
+   d.innerHTML=Math.random()>.5?"🎉":"🎀";
+   d.style.position="fixed";
+   d.style.left=Math.random()*100+"vw";
+   d.style.top="-20px";
+   d.style.fontSize=(16+Math.random()*18)+"px";
+   d.style.transition="transform 3s linear";
+   document.body.appendChild(d);
+   requestAnimationFrame(()=>{d.style.transform="translateY(110vh) rotate(720deg)";});
+   setTimeout(()=>d.remove(),3200);
+ }
+}
+</script>
+</body>
+</html>
